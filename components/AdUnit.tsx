@@ -1,5 +1,8 @@
 'use client';
+
 import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { trackEvent } from '@/lib/analytics';
 
 interface AdUnitProps {
   slot: string;
@@ -9,14 +12,14 @@ interface AdUnitProps {
   className?: string;
 }
 
-export default function AdUnit({
-  slot,
-  format,
-  layoutKey,
-  style,
-  className,
-}: AdUnitProps) {
+export default function AdUnit(props: AdUnitProps) {
+  const pathname = usePathname();
+  return <AdSenseUnit key={`${pathname}:${props.slot}:${props.format}:${props.layoutKey}`} {...props} />;
+}
+
+function AdSenseUnit({ slot, format, layoutKey, style, className }: AdUnitProps) {
   const adRef = useRef<HTMLModElement>(null);
+  const requested = useRef(false);
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
@@ -24,46 +27,64 @@ export default function AdUnit({
   }, []);
 
   useEffect(() => {
-    if (!isMounted) return;
-    
-    let retries = 0;
-    const MAX_RETRIES = 20; // 20 × 500ms = 10s max
-    let timeoutId: ReturnType<typeof setTimeout> | null = null;
+    const unit = adRef.current;
+    if (!isMounted || !unit) return;
 
-    const checkSizeAndPush = () => {
-      const element = adRef.current;
-      // Verificamos si existe y tiene dimensiones reales
-      if (element && element.offsetWidth > 0) {
-        try {
-          // @ts-ignore
-          (window.adsbygoogle = window.adsbygoogle || []).push({});
-        } catch (e) {
-          console.error('AdSense Error:', e);
-        }
-      } else if (retries < MAX_RETRIES) {
-        // Si mide 0, reintenta en 500ms hasta que el layout se calcule
-        retries++;
-        timeoutId = setTimeout(checkSizeAndPush, 500);
+    let frame = 0;
+    let lastStatus = '';
+    const reportStatus = () => {
+      const status = unit.getAttribute('data-ad-status');
+      if (!status || status === lastStatus) return;
+      lastStatus = status;
+      trackEvent('dg_ad_slot_status', { ad_slot_id: slot, ad_slot_status: status });
+    };
+    const request = () => {
+      if (requested.current || !unit.isConnected) return;
+      if (unit.hasAttribute('data-adsbygoogle-status')) {
+        requested.current = true;
+        return;
+      }
+      // A hidden desktop sidebar can become visible long after initial hydration.
+      if (unit.getBoundingClientRect().width <= 0 || unit.getClientRects().length === 0 ||
+          getComputedStyle(unit).visibility === 'hidden') return;
+
+      // Mark before enqueueing, including while the AdSense script is still loading.
+      requested.current = true;
+      try {
+        const adWindow = window as Window & { adsbygoogle?: object[] };
+        (adWindow.adsbygoogle = adWindow.adsbygoogle || []).push({});
+      } catch (error) {
+        console.error('AdSense Error:', error);
+        trackEvent('dg_ad_slot_status', { ad_slot_id: slot, ad_slot_status: 'push_error' });
       }
     };
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(request);
+    };
+    const sizeObserver = new ResizeObserver(schedule);
+    sizeObserver.observe(unit);
+    if (unit.parentElement) sizeObserver.observe(unit.parentElement);
+    const statusObserver = new MutationObserver(reportStatus);
+    statusObserver.observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+    schedule();
+    reportStatus();
 
-    checkSizeAndPush();
-
-    // Cleanup: cancel pending retry on unmount
     return () => {
-      if (timeoutId) clearTimeout(timeoutId);
+      cancelAnimationFrame(frame);
+      sizeObserver.disconnect();
+      statusObserver.disconnect();
     };
   }, [isMounted, slot]);
 
-  if (!isMounted) {
-    return <div style={style || { display: 'block', minHeight: '250px' }} className={className || ''} />;
-  }
+  const adStyle = { display: 'block', width: '100%', ...(style || { minHeight: '250px' }) };
+  if (!isMounted) return <div style={adStyle} className={className || ''} />;
 
   return (
     <ins
       ref={adRef}
       className={`adsbygoogle ${className || ''}`}
-      style={style || { display: 'block', minHeight: '250px' }}
+      style={adStyle}
       data-ad-client="ca-pub-1784471620247875"
       data-ad-slot={slot}
       data-full-width-responsive="true"
