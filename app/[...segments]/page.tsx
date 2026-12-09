@@ -304,9 +304,8 @@ export default async function DynamicRoutePage({ params }: DynamicPageProps) {
             <div className="lg:col-span-3 min-w-0">
               <div className="mb-8 min-h-[250px] w-full flex justify-center overflow-hidden">
                 <AdUnit
-                  slot="1352493197"
-                  format="fluid"
-                  layoutKey="-fb+5w+4e-db+86"
+                  slot="9549519747"
+                  format="auto"
                   style={{ display: "block" }}
                   className="w-full"
                 />

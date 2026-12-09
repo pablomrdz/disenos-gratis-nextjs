@@ -59,9 +59,8 @@ export default async function PlantillasPage() {
           <main className="min-w-0 lg:col-span-3">
             <div className="mb-8 flex min-h-[250px] w-full justify-center overflow-hidden">
               <AdUnit
-                slot="1352493197"
-                format="fluid"
-                layoutKey="-fb+5w+4e-db+86"
+                slot="9549519747"
+                  format="auto"
                 style={{ display: 'block' }}
                 className="w-full"
               />
