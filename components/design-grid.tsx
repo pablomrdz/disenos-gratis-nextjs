@@ -34,7 +34,7 @@ export function DesignGrid({
                 : "lg:grid-cols-4"
           )
     )}>
-      {designs.map((item => {
+      {designs.map((item) => {
         const normalizedCat = normalizeText(item.category || '');
         const isFont = item.type === 'font' ||
           normalizedCat.includes('tipografia') ||
