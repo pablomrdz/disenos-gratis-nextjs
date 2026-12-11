@@ -13,6 +13,11 @@ interface AdUnitProps {
 }
 
 export default function AdUnit(props: AdUnitProps) {
+  if (process.env.NEXT_PUBLIC_ADSENSE_ENABLED !== 'true') return null;
+  return <EnabledAdUnit {...props} />;
+}
+
+function EnabledAdUnit(props: AdUnitProps) {
   const pathname = usePathname();
   return <AdSenseUnit key={`${pathname}:${props.slot}:${props.format}:${props.layoutKey}`} {...props} />;
 }
