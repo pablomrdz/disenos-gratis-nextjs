@@ -50,7 +50,7 @@ export function DesignGrid({
           <DesignCard key={item.id} design={item} />
         );
 
-        const shouldShowAd = showAds && (index + 1) % adFrequency === 0;
+        const shouldShowAd = process.env.NEXT_PUBLIC_ADSENSE_ENABLED === 'true' && showAds && (index + 1) % adFrequency === 0;
 
         if (shouldShowAd) {
           return (
