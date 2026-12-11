@@ -95,13 +95,10 @@ export default function RootLayout({
       <head>
         <OrganizationJsonLd />
         <WebsiteJsonLd />
-        {/* Google AdSense - Auto Ads */}
-        <Script 
-          async 
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1784471620247875" 
-          strategy="afterInteractive" 
-          crossOrigin="anonymous" 
-        />
+        {/* AdSense disabled by default during policy remediation. */}
+        {process.env.NEXT_PUBLIC_ADSENSE_ENABLED === 'true' && (
+          <Script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1784471620247875" strategy="afterInteractive" crossOrigin="anonymous" />
+        )}
         {/* Microsoft Clarity Tracking Code */}
         <Script id="clarity-script" strategy="afterInteractive">
           {`
