@@ -302,14 +302,7 @@ export default async function DynamicRoutePage({ params }: DynamicPageProps) {
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             <div className="lg:col-span-3 min-w-0">
-              <div className="mb-8 min-h-[250px] w-full flex justify-center overflow-hidden">
-                <AdUnit
-                  slot="9549519747"
-                  format="auto"
-                  style={{ display: "block" }}
-                  className="w-full"
-                />
-              </div>
+
 
               <Suspense fallback={<DesignGridSkeleton />}>
                 <CategoryContent slug={decodedSlug} />
@@ -529,21 +522,6 @@ export default async function DynamicRoutePage({ params }: DynamicPageProps) {
                 )}
               </div>
 
-              {!isBlog && (
-                <div className="my-6 w-full overflow-hidden">
-                  <p className="mb-2 text-center text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground/70">
-                    Anuncio
-                  </p>
-                  <div className="flex min-h-[250px] w-full justify-center">
-                    <AdUnit
-                      slot="9549519747"
-                      format="auto"
-                      style={{ display: "block", width: "100%" }}
-                      className="w-full"
-                    />
-                  </div>
-                </div>
-              )}
 
               {isLoteria && (
                 <section
@@ -653,7 +631,7 @@ export default async function DynamicRoutePage({ params }: DynamicPageProps) {
                 <RelatedSearches keywords={design.related_keywords} />
               </div>
 
-              {!isBlog && (
+              {!isBlog && process.env.NEXT_PUBLIC_ADSENSE_ENABLED === 'true' && (
                 <div className="my-8 w-full overflow-hidden">
                   <p className="mb-2 text-center text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground/70">
                     Anuncio
@@ -689,14 +667,7 @@ export default async function DynamicRoutePage({ params }: DynamicPageProps) {
 
             <aside className="hidden lg:col-span-4 lg:block xl:col-span-3">
               <div className="sticky top-6 w-full max-w-[300px] mx-auto space-y-6">
-                {/* SLOT 3 (Sticky Sidebar - Solo Desktop) */}
-                <div className="hidden lg:flex justify-center min-h-[250px] w-full">
-                  <AdUnit
-                    slot="3806846005"
-                    format="auto"
-                    style={{ display: "block", width: "100%" }}
-                  />
-                </div>
+
                 <div>
                   <StickySidebar
                     popularCategories={popularCategories}
