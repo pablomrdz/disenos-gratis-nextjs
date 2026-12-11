@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { DesignGrid } from '@/components/design-grid'
-import AdUnit from '@/components/AdUnit'
 import { RichText } from '@/components/rich-text'
 import { StickySidebar } from '@/components/sticky-sidebar'
 import { getAllTags, getDesigns, getPopularCategories, getTaxonomyBySlug } from '@/lib/data'
@@ -60,14 +59,7 @@ export default async function DtfPage() {
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-4">
           <div className="min-w-0 lg:col-span-3">
-            <div className="mb-8 flex min-h-[250px] w-full justify-center overflow-hidden">
-              <AdUnit
-                slot="9549519747"
-                  format="auto"
-                style={{ display: 'block' }}
-                className="w-full"
-              />
-            </div>
+
 
             <section className="py-6 sm:py-8">
               {designs.length > 0 ? (

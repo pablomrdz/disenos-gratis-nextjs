@@ -1,7 +1,5 @@
-import React from 'react'
 import { DesignCard } from '@/components/design-card'
 import { FontCard } from '@/components/font-card'
-import AdUnit from '@/components/AdUnit'
 import { normalizeText, cn } from '@/lib/utils'
 import type { DesignCard as DesignCardData } from '@/lib/types'
 
@@ -14,8 +12,6 @@ interface DesignGridProps {
 
 export function DesignGrid({
   designs,
-  showAds = false,
-  adFrequency = 9,
   columns = 4
 }: DesignGridProps) {
   const fontCount = designs.filter(d => {
@@ -38,7 +34,7 @@ export function DesignGrid({
                 : "lg:grid-cols-4"
           )
     )}>
-      {designs.map((item, index) => {
+      {designs.map((item) => {
         const normalizedCat = normalizeText(item.category || '');
         const isFont = item.type === 'font' ||
           normalizedCat.includes('tipografia') ||
@@ -49,24 +45,6 @@ export function DesignGrid({
         ) : (
           <DesignCard key={item.id} design={item} />
         );
-
-        const shouldShowAd = showAds && (index + 1) % adFrequency === 0;
-
-        if (shouldShowAd) {
-          return (
-            <React.Fragment key={`item-ad-group-${item.id}`}>
-              {cardComponent}
-              <div className="col-span-full my-4 flex min-h-[120px] max-h-[280px] w-full items-center justify-center overflow-hidden rounded-xl border border-border/40 bg-muted/20 p-4">
-                <AdUnit
-                  slot="9549519747"
-                  format="horizontal"
-                  style={{ display: "block", width: "100%" }}
-                  className="w-full"
-                />
-              </div>
-            </React.Fragment>
-          );
-        }
 
         return cardComponent;
       })}
