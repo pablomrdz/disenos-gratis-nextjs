@@ -19,7 +19,6 @@ import {
 
 // Components
 import { Badge } from '@/components/ui/badge'
-import AdUnit from '@/components/AdUnit'
 
 import { DesignGrid } from '@/components/design-grid'
 import { DesignGridSkeleton } from '@/components/design-card-skeleton'
@@ -631,21 +630,6 @@ export default async function DynamicRoutePage({ params }: DynamicPageProps) {
                 <RelatedSearches keywords={design.related_keywords} />
               </div>
 
-              {!isBlog && process.env.NEXT_PUBLIC_ADSENSE_ENABLED === 'true' && (
-                <div className="my-8 w-full overflow-hidden">
-                  <p className="mb-2 text-center text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground/70">
-                    Anuncio
-                  </p>
-                  <div className="flex min-h-[250px] w-full justify-center">
-                    <AdUnit
-                      slot="8149719229"
-                      format="auto"
-                      style={{ display: "block", width: "100%" }}
-                      className="w-full"
-                    />
-                  </div>
-                </div>
-              )}
 
               {relatedDesigns.length > 0 && (
                 <div className="mt-10 border-t border-border/40 pt-12">
