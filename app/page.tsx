@@ -5,7 +5,6 @@ import { CategorySection } from '@/components/category-section'
 import { DesignGrid } from '@/components/design-grid'
 import { DESIGN_CARD_FIELDS } from '@/lib/data'
 import { createServerSupabaseClient } from '@/lib/supabase'
-import AdUnit from '@/components/AdUnit'
 import type { DesignCard } from '@/lib/types'
 import type { Metadata } from 'next'
 import { PrimaryHubsSection } from '@/components/primary-hubs-section'
@@ -81,29 +80,6 @@ async function getHomepageGroups() {
   }
 }
 
-function HomeAd({ compact = false }: { compact?: boolean }) {
-  return (
-    <div className={compact ? 'my-8' : 'bg-background pt-6'}>
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div
-          className={
-            compact
-              ? 'flex min-h-[120px] w-full items-center justify-center overflow-hidden'
-              : 'flex min-h-[100px] w-full items-center justify-center overflow-hidden sm:min-h-[250px]'
-          }
-        >
-          <AdUnit
-            slot="9549519747"
-            format="horizontal"
-            style={{ display: 'block', width: '100%' }}
-            className="w-full"
-          />
-        </div>
-      </div>
-    </div>
-  )
-}
-
 function SectionHeading({
   title,
   description,
@@ -152,8 +128,6 @@ export default async function HomePage() {
       <HeroSection />
       <CategorySection />
 
-      {/* ATF: after search/hero and categories */}
-      <HomeAd />
 
       <section className="bg-background pb-16 pt-8 sm:pt-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -167,8 +141,6 @@ export default async function HomePage() {
             <DesignGrid designs={featured} showAds={false} columns={4} />
           </section>
 
-          {/* Ad after first 8 cards */}
-          <HomeAd compact />
 
           <section>
             <SectionHeading
@@ -180,8 +152,6 @@ export default async function HomePage() {
             <DesignGrid designs={recent} showAds={false} columns={4} />
           </section>
 
-          {/* Ad after 16 cards */}
-          <HomeAd compact />
 
           <section className="mt-12">
             <SectionHeading
